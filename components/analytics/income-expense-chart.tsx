@@ -41,7 +41,7 @@ export function IncomeExpenseChart({ series, currency }: Props) {
   }));
 
   return (
-    <div className="h-72 w-full" role="img" aria-label="Доходы и расходы по месяцам">
+    <div className="h-72 w-full min-w-0 max-w-full overflow-hidden" role="img" aria-label="Доходы и расходы по месяцам">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" className="stroke-border" />

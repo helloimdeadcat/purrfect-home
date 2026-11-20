@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 
+import { TransfersList } from "@/components/accounts/transfers-list";
 import { EmptyState } from "@/components/cute/empty-state";
 import { QuickAddTransactionForm } from "@/components/forms/quick-add-transaction-form";
 import { DeleteTransactionButton } from "@/components/transactions/delete-transaction-button";
@@ -9,13 +10,14 @@ import { canAdmin, canWrite, getHouseholdContext } from "@/lib/auth/household";
 import { getSessionUser } from "@/lib/auth/session";
 import { displayMoney } from "@/lib/calculations/money";
 import { listHouseholdCategories } from "@/lib/data/categories";
+import { LOCALE } from "@/lib/locale";
 import { listAccounts } from "@/services/account-service";
 import { listIncomeSources } from "@/services/income-source-service";
 import { listReceiptsForTransactions } from "@/services/receipt-service";
 import { getHouseholdToday } from "@/services/settings-service";
 import { listTags } from "@/services/tag-service";
 import { listTransactions } from "@/services/transaction-service";
-import { LOCALE } from "@/lib/locale";
+import { listTransfers } from "@/services/transfer-service";
 
 const TX_TYPE_LABELS: Record<string, string> = {
   expense: "Расход",
@@ -47,12 +49,14 @@ export default async function TransactionsPage() {
     accountsResult,
     categoriesResult,
     transactionsResult,
+    transfersResult,
     tagsResult,
     sourcesResult,
   ] = await Promise.all([
     listAccounts(supabase, ctx),
     listHouseholdCategories(supabase, ctx.householdId),
     listTransactions(supabase, ctx, { limit: 50 }),
+    listTransfers(supabase, ctx, { limit: 30 }),
     listTags(supabase, ctx),
     listIncomeSources(supabase, ctx),
   ]);
@@ -60,6 +64,7 @@ export default async function TransactionsPage() {
   const accounts = accountsResult.data ?? [];
   const categories = categoriesResult.data ?? [];
   const transactions = transactionsResult.data ?? [];
+  const transfers = transfersResult.data ?? [];
   const [receiptsResult, { today }] = await Promise.all([
     listReceiptsForTransactions(
       supabase,
@@ -78,11 +83,12 @@ export default async function TransactionsPage() {
   const sourceNameById = new Map(incomeSources.map((s) => [s.id, s.name]));
 
   return (
-    <div className="flex flex-col gap-6">
-      <div>
+    <div className="flex min-w-0 flex-col gap-6">
+      <div className="min-w-0">
         <h1 className="text-2xl font-semibold tracking-tight">Операции</h1>
         <p className="text-muted-foreground">
-          Быстро записывай повседневные доходы и расходы.
+          Быстро записывай повседневные доходы и расходы. Переводы между
+          счетами — отдельным списком ниже.
         </p>
       </div>
 
@@ -103,7 +109,7 @@ export default async function TransactionsPage() {
         currencies={[...new Set(accounts.map((a) => a.currency.toUpperCase()))].sort()}
       />
 
-      <section className="grid gap-2">
+      <section className="grid min-w-0 gap-2">
         <h2 className="font-medium">Последние</h2>
         {transactions.length === 0 ? (
           <EmptyState title="Пока нет операций">
@@ -113,14 +119,14 @@ export default async function TransactionsPage() {
           transactions.map((tx) => (
             <div
               key={tx.id}
-              className="grid gap-2 card-soft px-4 py-3"
+              className="grid min-w-0 gap-2 card-soft px-4 py-3"
             >
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center justify-between gap-3">
                 <div className="min-w-0">
                   <p className="truncate font-medium">
                     {tx.merchant || tx.description || TX_TYPE_LABELS[tx.type] || tx.type}
                   </p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="truncate text-sm text-muted-foreground">
                     {formatDay(tx.transaction_date)} ·{" "}
                     {accountNameById.get(tx.account_id) ?? "Счёт"}
                     {tx.category_id
@@ -131,7 +137,7 @@ export default async function TransactionsPage() {
                       : ""}
                   </p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex shrink-0 items-center gap-2">
                   <p
                     className={`font-medium tabular-nums ${
                       tx.type === "expense"
@@ -156,6 +162,17 @@ export default async function TransactionsPage() {
           ))
         )}
       </section>
+
+      {transfersResult.error ? (
+        <p className="text-sm text-destructive" role="alert">
+          Не удалось загрузить переводы: {transfersResult.error.message}
+        </p>
+      ) : (
+        <TransfersList
+          transfers={transfers}
+          accountNameById={accountNameById}
+        />
+      )}
     </div>
   );
 }

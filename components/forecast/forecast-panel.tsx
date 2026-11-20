@@ -78,10 +78,10 @@ export function ForecastPanel({
     .slice(0, compact ? 5 : 20);
 
   return (
-    <section className="grid gap-4 card-soft p-4">
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <div className="flex items-center gap-2">
+    <section className="grid min-w-0 gap-4 overflow-hidden card-soft p-4">
+      <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             <h2 className="font-medium">Прогноз и «Можно потратить» 🔮</h2>
             <span className="rounded-md border border-border px-1.5 py-0.5 text-xs text-muted-foreground">
               Оценка

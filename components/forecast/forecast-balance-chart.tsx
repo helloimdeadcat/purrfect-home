@@ -63,7 +63,7 @@ export function ForecastBalanceChart({ series, currency }: Props) {
 
   return (
     <div
-      className="h-64 w-full"
+      className="h-64 w-full min-w-0 max-w-full overflow-hidden"
       role="img"
       aria-label={`Прогноз баланса на период (${currency})`}
     >

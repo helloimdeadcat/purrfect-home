@@ -55,7 +55,7 @@ export function CategoryExpenseChart({ slices, currency }: Props) {
 
   return (
     <div
-      className="h-80 w-full"
+      className="h-80 w-full min-w-0 max-w-full overflow-hidden"
       role="img"
       aria-label="Распределение расходов по категориям"
     >

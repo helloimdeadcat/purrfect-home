@@ -46,11 +46,11 @@ export function DailySummaryCard({ summary }: { summary: DailySummary }) {
   const { tasks, meals, habits, money } = summary;
 
   return (
-    <section className="card-soft grid gap-4 p-4" aria-labelledby="daily-summary-title">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+    <section className="card-soft grid min-w-0 gap-4 overflow-hidden p-4" aria-labelledby="daily-summary-title">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           <CatFace className="size-9 shrink-0" />
-          <div>
+          <div className="min-w-0">
             <h2 id="daily-summary-title" className="font-medium" style={{ fontFamily: "var(--font-heading)" }}>
               Сводка на сегодня
             </h2>

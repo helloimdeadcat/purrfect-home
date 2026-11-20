@@ -101,7 +101,7 @@ export function AppShell({ groups, email, unread, children }: Props) {
   );
 
   return (
-    <div className="flex min-h-full flex-1">
+    <div className="flex min-h-full min-w-0 flex-1 overflow-x-clip">
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-border bg-background/90 backdrop-blur lg:flex">
         <div className="border-b border-border px-4 py-4">{brand}</div>
@@ -116,7 +116,7 @@ export function AppShell({ groups, email, unread, children }: Props) {
         </div>
       </aside>
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col overflow-x-clip">
         <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur">
           <div className="flex items-center justify-between gap-3 px-3 py-2.5 sm:px-4">
             <div className="flex min-w-0 items-center gap-2">
@@ -141,7 +141,7 @@ export function AppShell({ groups, email, unread, children }: Props) {
                 <span className="truncate">Purrfect</span>
               </Link>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <Link
                 href="/app/notifications"
                 className="relative grid size-9 place-items-center rounded-full text-primary transition-colors hover:bg-secondary"
@@ -214,7 +214,9 @@ export function AppShell({ groups, email, unread, children }: Props) {
           </aside>
         </div>
 
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">{children}</main>
+        <main className="mx-auto w-full min-w-0 max-w-5xl flex-1 overflow-x-clip px-4 py-6">
+          {children}
+        </main>
       </div>
     </div>
   );

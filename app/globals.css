@@ -185,11 +185,14 @@
       transparent 70%
     );
     background-repeat: no-repeat;
+    /* Charts/long rows must not push the page wider than the phone screen. */
+    overflow-x: clip;
   }
   html {
     @apply font-sans;
     /* Prefer tap over double-tap zoom on iOS/Android. */
     touch-action: manipulation;
+    overflow-x: clip;
   }
   h1,
   h2,

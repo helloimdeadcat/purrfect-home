@@ -53,7 +53,7 @@ export function BudgetProgressChart({ rows, currency, month }: Props) {
 
   return (
     <div
-      className="h-80 w-full"
+      className="h-80 w-full min-w-0 max-w-full overflow-hidden"
       role="img"
       aria-label={`Лимит бюджета и траты за ${month}`}
     >

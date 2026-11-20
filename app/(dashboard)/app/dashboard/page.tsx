@@ -128,27 +128,27 @@ export default async function DashboardPage({ searchParams }: Props) {
   const loadError = accountsResult.error ?? monthResult.error ?? null;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex min-w-0 flex-col gap-6">
       {loadError ? (
         <p className="text-sm text-destructive" role="alert">
           Не все цифры загрузились, данные могут быть неполными:{" "}
           {loadError.message}
         </p>
       ) : null}
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex items-center gap-3">
+      <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex min-w-0 items-center gap-3">
           <CatFace className="size-14 shrink-0" />
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight">
+          <div className="min-w-0">
+            <h1 className="truncate text-2xl font-semibold tracking-tight">
               {ctx.displayName ? `Привет, ${ctx.displayName}!` : "Привет!"}
               <Heart className="ml-1.5 inline size-5 -translate-y-0.5 text-primary" />
             </h1>
-            <p className="text-muted-foreground">{ctx.householdName}</p>
+            <p className="truncate text-muted-foreground">{ctx.householdName}</p>
           </div>
         </div>
         <Link
           href="/app/transactions"
-          className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
+          className={cn(buttonVariants({ variant: "outline", size: "sm" }), "shrink-0")}
         >
           Все операции
         </Link>
@@ -156,7 +156,7 @@ export default async function DashboardPage({ searchParams }: Props) {
 
       <DailySummaryCard summary={summary} />
 
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           label={`Всего (${wealth.baseCurrency})`}
           value={displayMoney(wealth.baseTotal, wealth.baseCurrency)}

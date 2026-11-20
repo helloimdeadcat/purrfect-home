@@ -40,22 +40,22 @@ export function StatCard({
 }) {
   const style = TONE[tone];
   return (
-    <div className="card-soft p-4">
-      <div className="flex items-center gap-2">
-        <span className={cn("grid size-6 place-items-center rounded-full", style.chip)}>
+    <div className="card-soft min-w-0 overflow-hidden p-4">
+      <div className="flex min-w-0 items-center gap-2">
+        <span className={cn("grid size-6 shrink-0 place-items-center rounded-full", style.chip)}>
           {style.icon}
         </span>
-        <p className="text-sm text-muted-foreground">{label}</p>
+        <p className="truncate text-sm text-muted-foreground">{label}</p>
       </div>
       <p
         className={cn(
-          "mt-2 text-2xl font-semibold tracking-tight tabular-nums",
+          "mt-2 break-words text-2xl font-semibold tracking-tight tabular-nums",
           style.value,
         )}
       >
         {value}
       </p>
-      {footer ? <div className="mt-1">{footer}</div> : null}
+      {footer ? <div className="mt-1 min-w-0">{footer}</div> : null}
     </div>
   );
 }
