@@ -13,7 +13,7 @@
 | Переменная | Значение |
 |------------|----------|
 | `NEXT_PUBLIC_SUPABASE_URL` | `<NEXT_PUBLIC_SUPABASE_URL - см. .env.local>` |
-| Project ref (из URL) | `ulvqxlfnnuqsucsybleh` |
+| Project ref (из URL) | `<YOUR_PROJECT_REF>` |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | `<NEXT_PUBLIC_SUPABASE_ANON_KEY - см. .env.local>` |
 | `SUPABASE_SERVICE_ROLE_KEY` | `<SUPABASE_SERVICE_ROLE_KEY - см. .env.local>` |
 
@@ -27,7 +27,7 @@
 
 - **Anon key** — клиент и SSR (`lib/supabase/client.ts`, `lib/supabase/server.ts`, `proxy.ts`)
 - **Service role** — только сервер, только админские/системные операции (`lib/supabase/env.ts` → `getServiceRoleKey()`). Обычные user API **не** должны использовать service role; работают через user session + RLS.
-- Dashboard Supabase: https://supabase.com/dashboard/project/ulvqxlfnnuqsucsybleh
+- Dashboard Supabase: https://supabase.com/dashboard/project/<YOUR_PROJECT_REF>
 
 ### Чего в репозитории нет
 
@@ -315,7 +315,7 @@ CLI config: `supabase/config.toml` (Postgres 15)
 Применить на remote (если ещё не все):
 
 ```bash
-npx supabase link --project-ref ulvqxlfnnuqsucsybleh
+npx supabase link --project-ref <YOUR_PROJECT_REF>
 npx supabase db push
 # или через Dashboard → SQL Editor по файлам по порядку
 ```
